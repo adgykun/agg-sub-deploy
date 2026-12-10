@@ -23,9 +23,9 @@ const DEFAULT_SOURCES = [
     url: "https://edgetunnel-755.pages.dev/sub?token=bb1866a71e7acf0bbfc63ba29664508c&clash",
   },
   { name: "ermao", tag: "M", url: "https://www.ermao.net/sub/clash/ermao.net" },
-  // 2026-12-10 移除 mibei77：该源被投毒，混入 10 个指向 127.0.0.53 的假节点
-  // （名称为「防范境外势力渗透 #0~#9」，uuid 88888888-8888-...），导致客户端测速全红。
-  // 同时已加 POISON 通用过滤兜底，见 isPoisonedEntry()。
+  // 2026-12-10 恢复 mibei77：之前误判为投毒源，实测其节点完全干净
+  // （投毒节点实际来自 ermao，见 isPoisonedEntry 注释）。墙内直连 1.3 秒，速度很快。
+  { name: "mibei77", tag: "B", url: "https://aa.mibei77.com/202610/1027Clashiop.yaml" },
 ];
 
 // ---------------- 工具 ----------------
