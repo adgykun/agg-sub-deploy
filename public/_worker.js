@@ -691,7 +691,9 @@ function buildClash(allEntries, rank, trim) {
     "    tolerance: 50",
     "    lazy: false",
     "    proxies:",
-    ...validNames.slice(0, 60).map((n) => `      - ${q(n)}`),
+    // 2026-12-10：原来只取前 60 个（slice(0, 60)），用户要求全部加入
+    // 注：url-test 组节点越多，客户端首次测速越慢；298 个约需数秒
+    ...validNames.map((n) => `      - ${q(n)}`),
     "  - name: 🎯 全球直连",
     "    type: select",
     "    proxies:",
