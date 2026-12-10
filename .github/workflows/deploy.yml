@@ -15,10 +15,25 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
+
+      - name: Show versions
+        run: |
+          node --version
+          npm --version
 
       - name: Install wrangler
-        run: npm install -g wrangler@latest
+        run: npm install -g wrangler@4
+
+      - name: Verify wrangler
+        run: wrangler --version
+
+      - name: Show files
+        run: |
+          echo "--- repo tree ---"
+          find . -type f -not -path './.git/*' | head -20
+          echo "--- public ---"
+          ls -la public/
 
       - name: Deploy to Cloudflare Pages
         env:
