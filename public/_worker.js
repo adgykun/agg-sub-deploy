@@ -512,19 +512,16 @@ function isCompleteEntry(lines) {
 }
 
 function buildClash(allEntries, rank, trim) {
-  const seenFp = new Set();
+  // 2026-12-10 用户要求：不做任何去重，只保留防污染过滤
+  // 原来这里有 seenFp 指纹去重（按 type|server|port|cred），
+  // 会把不同源里相同的节点合并掉，导致 edgetunnel 等源的节点变少。
   const deduped0 = [];
   let poisonCount = 0;
   for (const e of allEntries) {
-    // ★ 投毒/无效节点过滤（2026-12-10）
+    // ★ 唯一的过滤：投毒/无效节点
     if (isPoisonedEntry(e.lines)) {
       poisonCount++;
       continue;
-    }
-    const fp = entryFingerprint(e.lines);
-    if (fp) {
-      if (seenFp.has(fp)) continue;
-      seenFp.add(fp);
     }
     deduped0.push(e);
   }
