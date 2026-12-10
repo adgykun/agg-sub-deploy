@@ -1,0 +1,7 @@
+name = "agg-sub"
+compatibility_date = "2026-10-29"
+pages_build_output_dir = "./public"
+
+[[kv_namespaces]]
+binding = "AGG"
+id = "bb9e5e548a934dacb1dada32cb877962"
