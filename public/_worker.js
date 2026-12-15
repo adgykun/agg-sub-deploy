@@ -703,6 +703,7 @@ function buildClash(allEntries, rank, trim) {
     "      - DIRECT",
     "",
     "rules:",
+    "  - DOMAIN,6f.ccwu.cc,🚀 节点选择",
     "  - GEOIP,LAN,DIRECT,no-resolve",
     "  - GEOIP,CN,🎯 全球直连",
     "  - MATCH,🐟 漏网之鱼",
